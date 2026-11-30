@@ -48,7 +48,7 @@ jobs:
       # Install the tool versions consumed by the following checks. Prefer the existing prebuilt
       # installer path to recompiling development tools on every fresh runner.
       - name: Install Zola supported by Linkita
-        uses: taiki-e/install-action@fe3acb53a98b62c772db35de75ce0e4595e7ca8c # v2.90.8
+        uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
         with:
           tool: zola@0.23.6
           fallback: none
