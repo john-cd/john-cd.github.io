@@ -6,7 +6,7 @@
 # authoritative input boundary.
 # Manual operation: use the Actions tab or gh workflow run; input defaults below apply unless
 # explicitly overridden.
-# Run policy: newer runs replace obsolete validation in the same group.
+# Run policy: newer validation runs replace older ones. Main pushes let active releases finish.
 # Access: workflow token permissions are {"contents": "read"}; job-level overrides below own any
 # elevated access.
 # Maintenance: keep full-SHA action references/tool pins coordinated with Dependabot and the
@@ -27,16 +27,46 @@ permissions:
   # The build only needs to read the repository and its theme submodule.
   contents: read
 
-# Cancel obsolete runs on the same ref so a newer source revision takes priority.
+# Serialize main releases without interrupting an active publication.
 concurrency:
   group: pages-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name != 'push' || github.ref != 'refs/heads/main' }}
 
 jobs:
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      site: ${{ steps.paths.outputs.site }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
+        id: paths
+        with:
+          filters: |
+            site:
+                - "config.toml"
+                - "content/**"
+                - "templates/**"
+                - "static/**"
+                - "sass/**"
+                - "themes/**"
+                - "scripts/**"
+                - ".gitmodules"
+                - ".gitattributes"
+                - ".github/workflows/site.yml"
+
   # Job build: Build or validate the maintained documentation and generated output.
   # Rendering catches broken configuration, includes and generated links that a source formatter
   # cannot detect.
   build:
+    needs: changes
+    if: github.event_name == 'workflow_dispatch' || needs.changes.outputs.site == 'true'
     timeout-minutes: 30
     # Pull requests and pushes use the same validated artifact build.
     runs-on: ubuntu-latest
