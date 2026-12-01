@@ -95,10 +95,11 @@ The scripts in `scripts/` support the local preview and production build:
 GitHub Actions uses the same build steps as the local build:
 
 - `.github/workflows/site.yml` runs for pull requests and pushes on `develop`
-  and `main`. Its build job checks out the theme submodule, installs Zola
+  and `main` when site inputs change, and on manual dispatch. Its build job
+  checks out the theme submodule, installs Zola
   0.23.6, checks content, builds the site, fills empty feeds, validates the
   output, and uploads the Pages artifact. A separate job deploys that artifact
-  only for a push to `main`.
+  only for a push to `main`. A newer push lets the active release finish.
 - `.github/workflows/codeql.yml` runs CodeQL's JavaScript and Python analyzers
   on pull requests, pushes, and a weekly schedule. The current first-party
   source is Python; the Linkita JavaScript remains in its upstream submodule.
