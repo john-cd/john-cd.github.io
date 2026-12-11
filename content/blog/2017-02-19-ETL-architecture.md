@@ -34,19 +34,19 @@ three new services that are directly relevant to the problem at hand:
   automates data discovery, conversion, mapping, and job scheduling tasks. It
   works with Amazon S3 (object storage), Amazon RDS (OLTP databases), and Amazon
   Redshift (data warehouse), and can connect to any JDBC-compliant data store.
-  [Link](https://aws.amazon.com/glue/)
+  [AWS Glue](https://aws.amazon.com/glue/)
 
 - AWS Batch runs batch jobs (e.g. a shell script, a Linux executable, or a
   container image) as a containerized application on EC2 servers, using
   parameters provided in a job definition. Jobs can be dependent on the
   successful completion of other jobs.
-  [Link](https://aws.amazon.com/blogs/aws/aws-batch-run-batch-computing-jobs-on-aws/)
+  [AWS Batch announcement][aws-batch]
 
 - AWS Step Functions is a web service that coordinates the components of
   distributed applications and micro-services using visual workflows. The
   developer can literally drag and drop steps and transitions on a canvas or
   edit simple JSON to implement a workflow.
-[Link](https://aws.amazon.com/step-functions/)  
+[AWS Step Functions](https://aws.amazon.com/step-functions/)\
 
 In the coming months, it should be possible to use these services to implement
 batch processing without need to provision, monitor, or maintain clusters of
@@ -109,7 +109,10 @@ The scheduler, being a relatively lightweight, long-running process, may run
 alongside a number of other processes - in this example, by hosting it in a
 Docker container on an existing AWS ECS cluster.
 
-The separation of the workflow manager and of the compute servers means that, after completion of the daily processing job(s), the compute cluster may be shut down to save costs. In addition, different technologies may be used for different data processing steps.  
+The separation of the workflow manager and of the compute servers means that,
+after completion of the daily processing job(s), the compute cluster may be shut
+down to save costs. In addition, different technologies may be used for
+different data processing steps.\
 In this instance, I chose an AWS Elastic Map Reduce cluster. Such a system can
 be easily provisioned, manages and autoscales the underlying hardware, and
 integrates with cheaper Spot instances (interruptible instances).
@@ -157,3 +160,5 @@ If budget permits, the system above may be used in conjunction with a commercial
 ETL tool (e.g. Talend), which would additionally provide a workflow development
 GUI, a rich library of data processing building blocks and automatic Spark code
 generation, for ease of developer use.
+
+[aws-batch]: https://aws.amazon.com/blogs/aws/aws-batch-run-batch-computing-jobs-on-aws/

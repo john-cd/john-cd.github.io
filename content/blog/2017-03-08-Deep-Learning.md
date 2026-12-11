@@ -44,7 +44,11 @@ power.
 
 ## Image Classification and Convolutional Neural Networks
 
-Let's focus, in this first post, on image classification. Image data is by nature three-dimensional (width, height, depth equal to the number of color channels). Traditional ("dense" a.k.a. fully connected) Neural Nets treat the input data as a 1D vector. A better neural network would take in account the 3D structure of the image.  
+Let's focus, in this first post, on image classification. Image data is by
+nature three-dimensional (width, height, depth equal to the number of color
+channels). Traditional ("dense" a.k.a. fully connected) Neural Nets treat the
+input data as a 1D vector. A better neural network would take in account the 3D
+structure of the image.\
 
 Dense Neural Nets also do not scale well to large images, since by definition
 each neuron draws input from all pixels. Image information is localized: the
@@ -98,7 +102,8 @@ into a stack to form a complete classifier.
 
 ## Implementation
 
-I summarize below the practical takeaways of my deep learning reading so far. Feel free to comment to suggest more DL tips and tricks.  
+I summarize below the practical takeaways of my deep learning reading so far.
+Feel free to comment to suggest more DL tips and tricks.\
 
 ### Data Preprocessing
 

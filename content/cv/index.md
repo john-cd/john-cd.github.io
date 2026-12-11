@@ -4,6 +4,8 @@ title = "CV"
 description = "Product leadership, data platforms, cloud infrastructure, and software engineering experience."
 +++
 
+<!-- markdownlint-configure-file {"MD026": false, "MD036": false} -->
+
 ## S. John Cruchon-Dupeyrat, Ph.D.
 
 LinkedIn: linkedin.com/in/scdupeyrat/ · [GitHub](https://github.com/john-cd/)
