@@ -11,6 +11,8 @@ profile = "john-cd"
 
 Welcome. This site collects my writing, project notes, and professional background.
 
-Start with the [blog](@/blog/_index.md), browse [projects](@/projects/index.md), or learn [about me](@/about/index.md). My [CV](@/cv/index.md) and [contact page](@/contact/index.md) are also available.
+Start with the [blog](@/blog/_index.md), browse [projects](@/projects/index.md),
+or learn [about me](@/about/index.md). My [CV](@/cv/index.md) and [contact
+page](@/contact/index.md) are also available.
 
 For technical reference notes, visit [Cheatsheets](https://john-cd.github.io/cheatsheets/).
