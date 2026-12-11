@@ -20,18 +20,18 @@ repository-level Actions enable/disable settings remain independent of these tra
 
 Events: `workflow_dispatch, push, pull_request, schedule`. Branch/path filters and manual defaults are defined in the linked file.
 
-| Job     | Runs on / reuse | Dependencies | Guard                             | Main checks or side effects                           |
+| Job | Runs on / reuse | Dependencies | Guard | Main checks or side effects |
 | ------- | --------------- | ------------ | --------------------------------- | ----------------------------------------------------- |
-| analyze | "ubuntu-latest" | []           | Successful dependencies (default) | Check out repository; Initialize CodeQL; Analyze code |
+| analyze | "ubuntu-latest" | [] | Successful dependencies (default) | Check out repository; Initialize CodeQL; Analyze code |
 
 ### [Build and publish site](site.yml)
 
 Events: `workflow_dispatch, pull_request, push`. Branch/path filters and manual defaults are defined in the linked file.
 
-| Job    | Runs on / reuse | Dependencies | Guard                                                          | Main checks or side effects                                                                                                                                                                                            |
+| Job | Runs on / reuse | Dependencies | Guard | Main checks or side effects |
 | ------ | --------------- | ------------ | -------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| build  | "ubuntu-latest" | []           | Successful dependencies (default)                              | Check out the site and theme; Install Zola supported by Linkita; Check content and external links; Build site; Preserve feed routes when no posts are public; Check generated routes and assets; Upload Pages artifact |
-| deploy | "ubuntu-latest" | "build"      | github.event_name == 'push' && github.ref == 'refs/heads/main' | Publish to GitHub Pages                                                                                                                                                                                                |
+| build | "ubuntu-latest" | [] | Successful dependencies (default) | Check out the site and theme; Install Zola supported by Linkita; Check content and external links; Build site; Preserve feed routes when no posts are public; Check generated routes and assets; Upload Pages artifact |
+| deploy | "ubuntu-latest" | "build" | github.event_name == 'push' && github.ref == 'refs/heads/main' | Publish to GitHub Pages |
 
 ### Caches, permissions and failures
 
