@@ -46,7 +46,7 @@ three new services that are directly relevant to the problem at hand:
   distributed applications and micro-services using visual workflows. The
   developer can literally drag and drop steps and transitions on a canvas or
   edit simple JSON to implement a workflow.
-[AWS Step Functions](https://aws.amazon.com/step-functions/)\
+[AWS Step Functions](https://aws.amazon.com/step-functions/)
 
 In the coming months, it should be possible to use these services to implement
 batch processing without need to provision, monitor, or maintain clusters of
