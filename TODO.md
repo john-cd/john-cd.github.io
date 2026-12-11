@@ -15,8 +15,8 @@ an approved HTTPS certificate.
 
 ## Hosted verification
 
-The [site build] passed against the backlog update at `7e2b801f`.
-[CodeQL] passed on the pull request.
+The [site build] and [CodeQL] passed on `develop` at `c54b56a5`.
+The deployment job was skipped on `develop`.
 
-[site build]: https://github.com/john-cd/john-cd.github.io/actions/runs/47760094672
-[CodeQL]: https://github.com/john-cd/john-cd.github.io/pull/54/checks
+[site build]: https://github.com/john-cd/john-cd.github.io/actions/runs/48511700563
+[CodeQL]: https://github.com/john-cd/john-cd.github.io/actions/runs/48511700747
