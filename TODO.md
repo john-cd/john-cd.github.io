@@ -15,8 +15,8 @@ an approved HTTPS certificate.
 
 ## Hosted verification
 
-The [site build] and [CodeQL] passed on `develop` at `c54b56a5`.
+The [site build] and [CodeQL] passed on `develop` at `c86cc941`.
 The deployment job was skipped on `develop`.
 
-[site build]: https://github.com/john-cd/john-cd.github.io/actions/runs/48511700563
-[CodeQL]: https://github.com/john-cd/john-cd.github.io/actions/runs/48511700747
+[site build]: https://github.com/john-cd/john-cd.github.io/actions/runs/48695161167
+[CodeQL]: https://github.com/john-cd/john-cd.github.io/actions/runs/48695161186
