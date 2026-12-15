@@ -104,8 +104,10 @@ documentation, and its release process aligned with the rules below.
   It rejects paths that resolve outside the generated site directory.
 - `scripts/serve_site.py` starts `zola serve`, supports `SITE_SERVE_INTERFACE`
   and `SITE_SERVE_PORT`, and restores missing empty-feed routes while the
-  preview server rebuilds.
-- `scripts/test_check_site.py` checks generated directory links and anchors with
+  preview server rebuilds. It retries missing output directories and stops
+  with an error when a needed fallback template is missing.
+- `scripts/test_check_site.py` checks generated directory links and anchors.
+  `scripts/test_serve_site.py` checks preview feed handling. Run both with
   `python -B -m unittest discover -s scripts` (`python3` on Unix-like systems).
 
 ## CI Workflows

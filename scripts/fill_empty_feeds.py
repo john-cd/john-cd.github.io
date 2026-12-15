@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import shutil
 import sys
 from pathlib import Path
 
@@ -12,14 +11,25 @@ FALLBACKS = ROOT / "templates" / "feed-fallbacks"
 FEED_NAMES = ("atom.xml", "feed.xml")
 
 
+class OutputDirectoryMissingError(FileNotFoundError):
+    """Indicate that Zola's output directory is temporarily unavailable."""
+
+
+class FeedFallbackMissingError(FileNotFoundError):
+    """Indicate that a required source feed template is missing."""
+
+
 def fill_empty_feeds(output_dir: Path) -> list[str]:
     """Copy missing feed files into output_dir and return their filenames.
 
-    Raise FileNotFoundError if the output directory or a needed fallback is
-    missing.
+    Raise OutputDirectoryMissingError if the output directory is absent or
+    disappears during creation. Raise FeedFallbackMissingError if a needed
+    template is missing.
     """
     if not output_dir.is_dir():
-        raise FileNotFoundError(f"Zola output directory does not exist: {output_dir}")
+        raise OutputDirectoryMissingError(
+            f"Zola output directory does not exist: {output_dir}"
+        )
 
     added: list[str] = []
     for name in FEED_NAMES:
@@ -28,8 +38,23 @@ def fill_empty_feeds(output_dir: Path) -> list[str]:
             continue
         fallback = FALLBACKS / name
         if not fallback.is_file():
-            raise FileNotFoundError(f"Feed fallback does not exist: {fallback}")
-        shutil.copyfile(fallback, output)
+            raise FeedFallbackMissingError(f"Feed fallback does not exist: {fallback}")
+        try:
+            contents = fallback.read_bytes()
+        except FileNotFoundError as error:
+            raise FeedFallbackMissingError(
+                f"Feed fallback does not exist: {fallback}"
+            ) from error
+        try:
+            # Zola can generate the feed after the existence check above.
+            with output.open("xb") as feed:
+                feed.write(contents)
+        except FileExistsError:
+            continue
+        except FileNotFoundError as error:
+            raise OutputDirectoryMissingError(
+                f"Zola output directory does not exist: {output_dir}"
+            ) from error
         added.append(name)
     return added
 
