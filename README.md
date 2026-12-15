@@ -87,8 +87,11 @@ The scripts in `scripts/` support the local preview and production build:
 - `check_site.py` validates the generated files, internal HTML/CSS references,
   anchors, XML feeds, manifest icons, and CNAME.
 - `serve_site.py` starts Zola's preview server and periodically restores missing
-  empty feed routes while Zola rebuilds.
-- `test_check_site.py` tests generated directory links and their anchors. Run it
+  empty feed routes while Zola rebuilds. It retries when the output directory
+  is temporarily unavailable and stops with the path of any missing template
+  needed to restore a feed.
+- `test_check_site.py` tests generated directory links and their anchors.
+  `test_serve_site.py` tests preview feed handling. Run the tests
   with `python -B -m unittest discover -s scripts` (`python3` on Unix-like
   systems).
 

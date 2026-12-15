@@ -8,7 +8,11 @@ import sys
 import time
 from pathlib import Path
 
-from fill_empty_feeds import fill_empty_feeds
+from fill_empty_feeds import (
+    FeedFallbackMissingError,
+    OutputDirectoryMissingError,
+    fill_empty_feeds,
+)
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,7 +22,8 @@ def main() -> int:
     """Run Zola with the configured bind address and return its exit status.
 
     Forward extra command-line arguments to Zola and restore missing feed
-    fallbacks while the preview server rebuilds the generated site.
+    fallbacks while the preview server rebuilds the generated site. Report a
+    missing fallback on stderr and return 1.
     """
     zola = os.environ.get("SITE_ZOLA_BIN", os.environ.get("ZOLA", "zola"))
     interface = os.environ.get("SITE_SERVE_INTERFACE", "127.0.0.1")
@@ -30,10 +35,13 @@ def main() -> int:
         while server.poll() is None:
             try:
                 fill_empty_feeds(ROOT / "public")
-            except FileNotFoundError:
+            except OutputDirectoryMissingError:
                 # Zola may still be building or replacing its output directory.
                 pass
             time.sleep(0.5)
+    except FeedFallbackMissingError as error:
+        print(f"Preview error: {error}", file=sys.stderr)
+        return 1
     except KeyboardInterrupt:
         server.terminate()
     finally:
